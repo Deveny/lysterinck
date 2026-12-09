@@ -209,6 +209,7 @@
     .face p {
       margin: 0 0 0.8rem;
     }
+
     p.tightline {
       letter-spacing: 0.3rem;
     }
@@ -369,12 +370,6 @@
         z-index: 500;
       }
 
-      body::before {
-        top: 0;
-        height: 7rem;
-        background: linear-gradient(to bottom, var(--y-color) 0, var(--y-color) 55%, transparent 100%);
-      }
-
       body::after {
         bottom: 0;
         height: 4rem;
@@ -382,8 +377,13 @@
       }
 
       .titlebar {
-        top: 0.8rem;
-        padding-top: 0;
+        top: 0;
+        padding-top: 0.8rem;
+        /* the old gap, now inside the bar, so it gets the background too */
+        background: var(--y-color);
+        box-shadow: 0 0.6rem 0.8rem 0.4rem var(--y-color);
+        /* soft faded edge below the bar */
+        transform: translateZ(0);
       }
 
       .big {
@@ -409,9 +409,19 @@
         -webkit-box-reflect: none;
       }
 
-      .card:nth-child(4 of .card) { order: 2; }   /* nu te zien */
-      .card:nth-child(3 of .card) { order: 3; }   /* volg ons */
-      .card:nth-child(2 of .card) { order: 4; } 
+      .card:nth-child(4 of .card) {
+        order: 2;
+      }
+
+      /* nu te zien */
+      .card:nth-child(3 of .card) {
+        order: 3;
+      }
+
+      /* volg ons */
+      .card:nth-child(2 of .card) {
+        order: 4;
+      }
 
       .face {
         padding: 1rem 0.5rem;
@@ -431,9 +441,11 @@
         font-size: 16px;
         /* stops iOS from zooming in on the field */
       }
-p.tightline {
-      letter-spacing: 0.2rem;
-    }
+
+      p.tightline {
+        letter-spacing: 0.2rem;
+      }
+
       /* no hover on touch, so links are always underlined 
       .face a,
       a.face p {
