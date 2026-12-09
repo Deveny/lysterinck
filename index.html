@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LYSTERINCK</title>
-    <link rel="icon" href="assets/lysterinck.ico" sizes="any">
+  <link rel="icon" href="assets/lysterinck.ico" sizes="any">
 
   <style>
     @font-face {
@@ -33,7 +33,7 @@
       padding: 3rem;
       text-decoration: none;
       text-transform: uppercase;
-      background-image: linear-gradient(to bottom, var(--y-color), var(--y-color), moccasin, moccasin, var(--y-color),white);
+      background-image: linear-gradient(to bottom, var(--y-color), var(--y-color), moccasin, moccasin, var(--y-color), white);
       height: calc(100vh - 6rem);
       overflow: hidden;
     }
@@ -92,7 +92,7 @@
     }
 
     /* scrolling title: every element has the same gap after it */
-     .titlebar {
+    .titlebar {
       position: fixed;
       top: 2rem;
       left: 0;
@@ -104,7 +104,8 @@
       letter-spacing: 0.67rem;
       margin-right: -0.7rem;
     }
- .big {
+
+    .big {
       font-size: 20px;
       margin-right: -0.7em;
     }
@@ -113,6 +114,7 @@
       font-size: 12px;
       margin-right: -0.7rem;
     }
+
     .track {
       display: flex;
       align-items: center;
@@ -126,7 +128,9 @@
     }
 
     @keyframes scroll {
-      to { transform: translateX(-50%); }
+      to {
+        transform: translateX(-50%);
+      }
     }
 
     /* ring cards */
@@ -180,19 +184,33 @@
     }
 
     /* slow flip to the back, hold, and slowly back to the info */
-  .flip.flipping {
-  animation: flipback 7s ease-in-out both;
-}
+    .flip.flipping {
+      animation: flipback 7s ease-in-out both;
+    }
 
-@keyframes flipback {
-  0%   { transform: rotateY(0deg); }
-  29%  { transform: rotateY(180deg); }
-  71%  { transform: rotateY(180deg); }
-  100% { transform: rotateY(0deg); }
-}
+    @keyframes flipback {
+      0% {
+        transform: rotateY(0deg);
+      }
+
+      29% {
+        transform: rotateY(180deg);
+      }
+
+      71% {
+        transform: rotateY(180deg);
+      }
+
+      100% {
+        transform: rotateY(0deg);
+      }
+    }
 
     .face p {
       margin: 0 0 0.8rem;
+    }
+    p.tightline {
+      letter-spacing: 0.3rem;
     }
 
     .face p:last-child {
@@ -202,10 +220,10 @@
     /* links: underline only on hover */
     .face a:hover,
     a.face:hover p {
-       /* text-decoration: underline;
+      /* text-decoration: underline;
       text-decoration-thickness: 1.5px;
       text-underline-offset: 0.25rem; */
-color: red;
+      color: red;
     }
 
     .label {
@@ -218,10 +236,11 @@ color: red;
     .card.active .face {
       background-color: moccasin;
       box-shadow: 0 0 20px 8px moccasin, 0 0 80px 30px moccasin;
-    background-image: linear-gradient(120deg, moccasin 20%, rgba(255,255,255,0.6) 55%, moccasin 80%);
+      background-image: linear-gradient(120deg, moccasin 20%, rgba(255, 255, 255, 0.6) 55%, moccasin 80%);
 
     }
-    .nofont{
+
+    .nofont {
       font-family: Arial, Helvetica, sans-serif;
       letter-spacing: normal;
       color: transparent;
@@ -309,11 +328,13 @@ color: red;
     }
 
     .end {
-  letter-spacing: 0;
-}
+      letter-spacing: 0;
+    }
 
     /* ---------- MOBILE: phones and touch screens ---------- */
-    @media (max-width: 700px)/*, (pointer: coarse) */{
+    @media (max-width: 700px)
+    /*, (pointer: coarse) */
+      {
 
       .dot {
         display: none !important;
@@ -329,7 +350,7 @@ color: red;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 3rem;
+        gap: 1.5rem;
         height: auto;
         min-height: 100vh;
         min-height: 100dvh;
@@ -384,16 +405,16 @@ color: red;
         left: auto;
         width: 100%;
         max-width: 30rem;
-        height: 18rem;
+        height: 15rem;
         -webkit-box-reflect: none;
       }
 
-      .card.now {
-        order: -1;
-      }
+      .card:nth-child(4 of .card) { order: 2; }   /* nu te zien */
+      .card:nth-child(3 of .card) { order: 3; }   /* volg ons */
+      .card:nth-child(2 of .card) { order: 4; } 
 
       .face {
-        padding: 1rem;
+        padding: 1rem 0.5rem;
         letter-spacing: 0.25rem;
       }
 
@@ -407,16 +428,19 @@ color: red;
 
       .form-back input[type="email"] {
         width: min(16rem, 70vw);
-        font-size: 16px;            /* stops iOS from zooming in on the field */
+        font-size: 16px;
+        /* stops iOS from zooming in on the field */
       }
-
-      /* no hover on touch, so links are always underlined */
+p.tightline {
+      letter-spacing: 0.2rem;
+    }
+      /* no hover on touch, so links are always underlined 
       .face a,
       a.face p {
         text-decoration: underline;
         text-decoration-thickness: 1.5px;
         text-underline-offset: 0.25rem;
-      }
+      }*/
     }
   </style>
 </head>
@@ -428,16 +452,17 @@ color: red;
   <div class="notice bottom hidden">verlof tot dan</div>
 
   <div class="titlebar">
-    <a href="index.html"><div class="track">
-      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
-      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
-      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
-      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
-      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
-      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
-      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
-      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
-    </div>
+    <a href="index.html">
+      <div class="track">
+        <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+        <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+        <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+        <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+        <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+        <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+        <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+        <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      </div>
     </a>
   </div>
 
@@ -445,8 +470,9 @@ color: red;
     <div class="flip">
       <div class="face">
         <p><a href="https://osm.org/go/0EjJZxb5t?node=12391663125" target="_blank">Onderbergen 21, 9000 Gent</a></p>
-        <p style="letter-spacing: 0.3rem;">Open van woensdag tot en met zaterdag<br>10.00 - 12.30 uur en 13.30 - 18.00 uur</p> 
-        <p><a href="mailto:info@lysterinck.com">info[at]lysterinck.com</a><br><a href="tel:0468097919">0468 09 79 19</a></p>
+        <p class="tightline">Open van woensdag tot en met zaterdag<br>10.00 - 12.30 uur en 13.30 - 18.00 uur</p>
+        <p><a href="mailto:info@lysterinck.com">info[at]lysterinck.com</a><br><a href="tel:0468097919">0468 09 79 19</a>
+        </p>
       </div>
       <div class="back"></div>
     </div>
@@ -465,7 +491,8 @@ color: red;
   <div class="card">
     <div class="flip">
       <div class="face">
-        <p>Volg LYSTERINCK via<br><a id="nl" href="#">de nieuwsbrief</a> of <a href="https://mastodon.social/@LYSTERINCK" target="_blank">mastodon</a></p>
+        <p>Volg LYSTERINCK via<br><a id="nl" href="#">de nieuwsbrief</a> of <a
+            href="https://mastodon.social/@LYSTERINCK" target="_blank">mastodon</a></p>
       </div>
       <div class="back form-back">
         <form id="nlform" action="https://app.keila.io/forms/nfrm_PVg6G79N" method="post" target="keila">
