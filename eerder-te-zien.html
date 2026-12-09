@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/lysterinck.ico" sizes="any">
+
+  <title>Eerder te zien bij LYSTERINCK</title>
+  <style>
+    @font-face {
+      font-family: Nexa;
+      src: url("Nexa Bold.otf");
+    }
+
+    :root {
+      --b-color: rgb(37, 44, 123);
+      --y-color: rgb(249, 243, 180);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--y-color);
+      background-image: linear-gradient(to bottom, moccasin, var(--y-color), var(--y-color), moccasin, var(--y-color));
+      font-family: Nexa;
+      color: var(--b-color);
+      letter-spacing: 0.1rem;
+      font-size: 12px;
+      line-height: 1.5;
+      text-transform: uppercase;
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a:visited,
+    a:active {
+      color: inherit;
+    }
+.nofont{
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+}
+    /* red dot that follows the cursor */
+    .dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-radius: 50%;
+      background: red;
+      pointer-events: none;
+      z-index: 2000;
+      display: none;
+    }
+
+    /* temporary banners (top and bottom): add the class "hidden" to one,
+       or "no-notice" on <body> to turn off both at once */
+    .notice {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 2rem;
+      line-height: 2rem;
+      text-align: center;
+      background: var(--b-color);
+      color: var(--y-color);
+      letter-spacing: 0.3rem;
+      z-index: 1000;
+    }
+
+    .notice.top {
+      top: 0;
+    }
+
+    .notice.bottom {
+      bottom: 0;
+    }
+
+    .notice.hidden,
+    body.no-notice .notice {
+      display: none;
+    }
+
+    /* scrolling title: every element has the same gap after it */
+    .titlebar {
+      position: fixed;
+      top: 3rem;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      z-index: 1000;
+      font-size: 20px;
+      letter-spacing: 0.67rem;
+      margin-right: -0.7rem;
+    }
+ .big {
+      font-size: 20px;
+      letter-spacing: 0.67rem;
+      margin-right: -0.7em;
+    }
+
+    .tiny {
+      font-size: 12px;
+      letter-spacing: 0.67rem;
+      margin-right: -0.7rem;
+    }
+    .track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: scroll 250s linear infinite;
+    }
+
+    .track span {
+      white-space: nowrap;
+      padding-right: 9rem;
+    }
+
+    @keyframes scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    /* link back to the main page */
+    .return {
+      position: fixed;
+      left: 4rem;
+      bottom: 2.5rem;
+      padding-bottom: 15px;
+      letter-spacing: 0.4rem;
+      z-index: 100;
+    }
+
+    .return:hover, a.name:hover {
+     /*  text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.3rem; */
+      color: red;
+    }
+
+    /* the one big horizontal scroll, everything in a single row */
+    .strip {
+      display: flex;
+      align-items: center;
+      gap: 10rem;                /* space after a show */
+      height: 100%;
+      padding-top: 7.5rem;
+      padding-left: 4rem;
+      padding-bottom: 2.5rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* one show = a row of pictures with a row of names under it */
+    .show {
+      flex: none;
+      align-self: stretch;       /* as tall as the strip, so the names can sit at the bottom */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pics {
+      flex: 1;
+      align-self: flex-start;
+      display: flex;
+      /* align-items: center;        pictures stay vertically centered */
+      gap: 1rem;                 /* normal gap between pictures of the same show */
+    }
+
+    .show img {
+      display: block;
+      height: 75vh;
+      width: auto;
+      max-height: calc(100vh - 14rem);
+      border: 2px dashed var(--b-color);
+      /* empty state: the picture is pushed out of its box, only the dashed frame shows */
+      object-fit: none;
+      object-position: 300% 300%;
+    }
+
+    /* the show that is most in view shows its pictures */
+    .show.active img {
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* the names: a row under the pictures, right-aligned.
+       Sticky keeps it at the right edge of the screen, but it can never leave its show:
+       it comes in with the first picture and goes away with the last one */
+    .names {
+      position: sticky;
+      right: 6rem;
+      align-self: flex-end;
+      width: max-content;
+      display: flex;
+      gap: 0.5rem;
+      font-size: 12px;
+      letter-spacing: 0.4rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;      /* hidden names can't be clicked */
+      transition: opacity 0.8s ease;
+    }
+
+    .show.active .names {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* a + between names */
+    .name + .name::before {
+      content: "+";
+      display: inline-block;     /* keeps the + out of the hover underline */
+      margin-right: 0.5rem;
+            margin-left: 0.5rem;
+      text-decoration: none;
+      color: var(--b-color);
+    }
+    
+
+    
+     .end {
+  letter-spacing: 0;
+}
+   
+  </style>
+</head>
+
+<body>
+
+  <div class="notice top hidden">verlof tot dan</div>
+  <div class="notice bottom hidden">verlof tot dan</div>
+
+ <div class="titlebar">
+    <a href="index.html"><div class="track">
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+    </div>
+    </a>
+  </div>
+
+  <a class="return" href="index-r2-v1.html"><span class="nofont"></span>< terug</a>
+
+  <main class="strip">
+
+    <!-- 2026 -->
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2026%20_%20Tessa%20R.%20Groenewoud%20_%201.jpg" alt="Tessa R. Groenewoud">
+        <img src="assets/foto/2026%20_%20Tessa%20R.%20Groenewoud%20_%202.jpg" alt="Tessa R. Groenewoud">
+        <img src="assets/foto/2026%20_%20Tessa%20R.%20Groenewoud%20_%203.jpg" alt="Tessa R. Groenewoud">
+      </div>
+      <div class="names">
+        <a class="name" href="tessa-r-groenewoud.html">Tessa R. Groenewoud</a>
+      </div>
+    </div>
+
+    <!-- 2026: group show Clara Borg Verbeke + Emese Veszely -->
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2026%20_%20Clara%20Borg%20Verbeke%20_%201.jpg" alt="Clara Borg Verbeke">
+        <img src="assets/foto/2026%20_%20Emese%20Veszely.jpg" alt="Emese Veszely">
+      </div>
+      <div class="names">
+        <a class="name" href="clara-borg-verbeke.html">Clara Borg Verbeke </a>
+        <a class="name" href="emese-veszely.html">Emese Veszely</a>
+      </div>
+    </div>
+
+    <!-- 2025: group show Catherine Lemblé + Sofie Vandevoorde -->
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2025%20_%20Catherine%20Lemble%20_%201.JPEG" alt="Catherine Lemblé">
+        <img src="assets/foto/2025%20_%20Catherine%20Lemble%20_%202.JPEG" alt="Catherine Lemblé">
+        <img src="assets/foto/2025%20_%20Sofie%20Vandevoorde%20%2B%20Catherine%20Lemble%20_%201.JPEG" alt="Sofie Vandevoorde en Catherine Lemblé">
+        <img src="assets/foto/2025%20_%20Sofie%20Vandevoorde.JPEG" alt="Sofie Vandevoorde">
+      </div>
+      <div class="names">
+        <a class="name" href="catherine-lemble.html">Catherine Lemblé </a>
+        <a class="name" href="sofie-vandevoorde.html">Sofie Vandevoorde</a>
+      </div>
+    </div>
+
+    <!-- 2025 -->
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2025%20_%20Bert%20Joostens.jpg" alt="Bert Joostens">
+      </div>
+      <div class="names">
+        <a class="name" href="bert-joostens.html">Bert Joostens</a>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2025%20_%20Bert%20Bossaert%20_%201.jpg" alt="Bert Bossaert">
+        <img src="assets/foto/2025%20_%20Bert%20Bossaert%20_%202.jpg" alt="Bert Bossaert">
+      </div>
+      <div class="names">
+        <a class="name" href="bert-bossaert.html">Bert Bossaert</a>
+      </div>
+    </div>
+
+    <!-- 2024 -->
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2024%20_%20Sarah%20Hambrouck%20_%201.jpg" alt="Sarah Hambrouck">
+      </div>
+      <div class="names">
+        <a class="name" href="sarah-hambrouck.html">Sarah Hambrouck</a>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2024%20_%20Jore%20Dierckx.jpg" alt="Jore Dierckx">
+      </div>
+      <div class="names">
+        <a class="name" href="jore-dierckx.html">Jore Dierckx</a>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2024%20_%20Eva%20Vermeiren%20_%201.jpg" alt="Eva Vermeiren">
+        <img src="assets/foto/2024%20_%20Eva%20Vermeiren%20_%202.jpg" alt="Eva Vermeiren">
+        <img src="assets/foto/2024%20_%20Eva%20Vermeiren%20_%203.jpg" alt="Eva Vermeiren">
+      </div>
+      <div class="names">
+        <a class="name" href="eva-vermeiren.html">Eva Vermeiren</a>
+      </div>
+    </div>
+
+    <!-- 2023 -->
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2023%20_%20Pom%20Koolen%20%2B%20Gabri%20Molist%20_%201.jpg" alt="Pom Koolen en Gabri Molist">
+        <img src="assets/foto/2023%20_%20Pom%20Koolen%20%2B%20Gabri%20Molist%20_%202.jpg" alt="Pom Koolen en Gabri Molist">
+      </div>
+      <div class="names">
+        <a class="name" href="pom-koolen.html">Pom Koolen</a>
+        <a class="name" href="gabri-molist.html">Gabri Molist</a>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2023%20_%20Eva%20Steenbakkers.jpg" alt="Eva Steenbakkers">
+      </div>
+      <div class="names">
+        <a class="name" href="eva-steenbakkers.html">Eva Steenbakkers</a>
+      </div>
+    </div>
+
+    <!-- 2022 -->
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2022%20_%20Winne%20Lievens%20%2B%20Mirre%20Nimmegeers%20%2B%20Lucie%20Pegeot.jpg" alt="Winne Lievens, Mirre Nimmegeers en Lucie Pégeot">
+      </div>
+      <div class="names">
+        <a class="name" href="winne-lievens.html">Winne Lievens</a>
+        <a class="name" href="mirre-nimmegeers.html">Mirre Nimmegeers</a>
+        <a class="name" href="lucie-pegeot.html">Lucie Pégeot</a>
+      </div>
+    </div>
+
+    <!-- 2021 -->
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2021%20_%20Sofie%20Vandevoorde%20%2B%20Catherine%20Lemble%20_%201.jpg" alt="Sofie Vandevoorde en Catherine Lemblé">
+      </div>
+      <div class="names">
+        <a class="name" href="sofie-vandevoorde.html">Sofie Vandevoorde</a>
+        <a class="name" href="catherine-lemble.html">Catherine Lemblé</a>
+      </div>
+    </div>
+
+    <!-- 2020: group show Emma Loosbergh + Mirre Nimmegeers -->
+    <div class="show">
+      <div class="pics">
+        <img src="assets/foto/2020%20_%20Emma%20Loosbergh%20_%201.jpg" alt="Emma Loosbergh">
+        <img src="assets/foto/2020%20_%20Emma%20Loosbergh%20_%202.jpg" alt="Emma Loosbergh">
+        <img src="assets/foto/2020%20_%20Mirre%20Nimmegeers%20%2B%20Emma%20Loosbergh.jpg" alt="Mirre Nimmegeers en Emma Loosbergh">
+      </div>
+      <div class="names">
+        <a class="name" href="emma-loosbergh.html">Emma Loosbergh</a>
+        <a class="name" href="mirre-nimmegeers.html">Mirre Nimmegeers</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const dot = document.querySelector('.dot');
+    const strip = document.querySelector('.strip');
+    const shows = [...document.querySelectorAll('.show')];
+
+    const EDGE = 48;      // a picture closer than this to the screen edge counts as cut off
+    const DUR = 1400;     // glide time in ms, higher is slower
+    const UNLOCK = 40;    // the cursor must move this far after a glide before the next one can start
+
+    let anim = null, gliding = false, locked = false;
+    let px = 0, py = 0, lockX = 0, lockY = 0, lastWheel = 0, pending = false;
+
+    // the show with the most width inside the viewport shows its pictures
+    function updateActive() {
+      pending = false;
+      let best = null, bestW = 0;
+      shows.forEach(s => {
+        const r = s.getBoundingClientRect();
+        const w = Math.min(r.right, innerWidth) - Math.max(r.left, 0);
+        if (w > bestW) { bestW = w; best = s; }
+      });
+      shows.forEach(s => s.classList.toggle('active', s === best));
+    }
+    const queueUpdate = () => {
+      if (!pending) { pending = true; requestAnimationFrame(updateActive); }
+    };
+
+    strip.addEventListener('scroll', queueUpdate);
+    addEventListener('resize', queueUpdate);
+    addEventListener('load', queueUpdate);
+    document.querySelectorAll('.show img').forEach(i => i.addEventListener('load', queueUpdate));
+    updateActive();
+
+    // scrolling down (or sideways) moves the row horizontally
+    document.addEventListener('wheel', e => {
+      e.preventDefault();
+      cancelAnimationFrame(anim);
+      gliding = false;
+      lastWheel = performance.now();
+      strip.scrollLeft += Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    }, { passive: false });
+
+    // gentle move of the row by a given amount
+    function glide(delta) {
+      cancelAnimationFrame(anim);
+      const from = strip.scrollLeft, t0 = performance.now();
+      gliding = true;
+      locked = true;
+      lockX = px; lockY = py;
+      const step = now => {
+        const t = Math.min(1, (now - t0) / DUR);
+        const k = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        strip.scrollLeft = from + delta * k;
+        if (t < 1) anim = requestAnimationFrame(step);
+        else gliding = false;
+      };
+      anim = requestAnimationFrame(step);
+    }
+
+    // bring a cut-off picture to the center of the screen
+    function reveal(img) {
+      if (gliding || locked) return;
+      if (performance.now() - lastWheel < 300) return;
+      const r = img.getBoundingClientRect();
+      if (r.left >= EDGE && r.right <= innerWidth - EDGE) return;   // already fully in view
+      glide(r.left + r.width / 2 - innerWidth / 2);
+    }
+
+    addEventListener('pointermove', e => {
+      px = e.clientX; py = e.clientY;
+
+      // red dot
+      dot.style.display = 'block';
+      dot.style.transform = `translate(${px}px, ${py}px)`;
+
+      if (locked && !gliding && Math.hypot(px - lockX, py - lockY) > UNLOCK) locked = false;
+
+      const img = e.target.closest ? e.target.closest('.show img') : null;
+      if (img) reveal(img);
+    });
+
+    document.addEventListener('pointerleave', () => { dot.style.display = 'none'; });
+
+    // the last character of every link gets no letter-spacing, so the underline ends under it
+function fixEnds(el) {
+  // collect the visible text pieces and line breaks of the link, in order
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  const items = [];
+  let n;
+  while ((n = walker.nextNode())) {
+    if (n.nodeType === 3 && n.textContent.trim()) items.push(n);
+    else if (n.nodeName === 'BR') items.push(n);
+  }
+
+  items.forEach((node, i) => {
+    if (node.nodeType !== 3) return;
+    const next = items[i + 1];
+    if (next && next.nodeName !== 'BR') return;          // not the end of a line
+    const text = node.textContent.replace(/\s+$/, '');
+    const span = document.createElement('span');
+    span.className = 'end';
+    span.textContent = text.slice(-1);
+    node.textContent = text.slice(0, -1);
+    node.after(span);
+  });
+}
+
+document.querySelectorAll('.face a, a.face p, a.name, .return').forEach(fixEnds);
+  </script>
+</body>
+
+</html>
