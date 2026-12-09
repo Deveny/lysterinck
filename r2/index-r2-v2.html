@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>LYSTERINCK</title>
+  <link rel="icon" href="assets/lysterinck.ico" sizes="any">
+  <style>
+    @font-face {
+      font-family: Nexa;
+      src: url("Nexa Bold.otf");
+    }
+
+    :root {
+      --b-color: rgb(37, 44, 123);
+      --y-color: rgb(249, 243, 180);
+    }
+
+    html {
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--y-color);
+      font-family: Nexa;
+      color: var(--b-color);
+      letter-spacing: 0.1rem;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 3rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      background-image: linear-gradient(to bottom, var(--y-color), var(--y-color), moccasin, moccasin, var(--y-color));
+      height: calc(100vh - 6rem);
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a:visited,
+    a:active {
+      color: inherit;
+    }
+
+    /* red dot that follows the cursor */
+    .dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-radius: 50%;
+      background: red;
+      pointer-events: none;
+      z-index: 2000;
+      display: none;
+    }
+
+    /* temporary banners (top and bottom): add the class "hidden" to one,
+       or "no-notice" on <body> to turn off both at once */
+    .notice {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 2rem;
+      line-height: 2rem;
+      text-align: center;
+      background: var(--b-color);
+      color: var(--y-color);
+      letter-spacing: 0.3rem;
+      z-index: 1000;
+    }
+
+    .notice.top {
+      top: 0;
+    }
+
+    .notice.bottom {
+      bottom: 0;
+    }
+
+    .notice.hidden,
+    body.no-notice .notice {
+      display: none;
+    }
+
+    /* scrolling title: every element has the same gap after it */
+    .titlebar {
+      position: fixed;
+      top: 2rem;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      padding-top: 0.8rem;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: scroll 250s linear infinite;
+    }
+
+    .track span {
+      white-space: nowrap;
+      padding-right: 9rem;
+    }
+
+    .big {
+      font-size: 36px;
+      line-height: 1.2;
+      letter-spacing: 0.7em;
+      margin-right: -0.7em;
+    }
+
+    .tiny {
+      font-size: 14px;
+      letter-spacing: 0.7rem;
+      margin-right: -0.7rem;
+    }
+
+    @keyframes scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    /* ring cards */
+    .card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 30rem;
+      height: 16rem;
+      perspective: 1400px;
+      -webkit-box-reflect: below 6px linear-gradient(transparent 55%, rgba(255, 255, 255, 0.45));
+    }
+
+    .flip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .face {
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      padding: 1.5rem;
+      brder: 2px dashed var(--b-color);
+      border-radius: 0;
+      background: var(--y-color);
+      font-size: 10px;
+      letter-spacing: 0.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: box-shadow 0.4s ease, background-color 0.4s ease;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .back {
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      border: 2px dashed var(--b-color);
+      background: var(--y-color) url(emese.png) center / cover no-repeat;
+      transform: rotateY(180deg);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* slow flip to the back, hold, and slowly back to the info */
+  .flip.flipping {
+  animation: flipback 7s ease-in-out both;
+}
+
+@keyframes flipback {
+  0%   { transform: rotateY(0deg); }
+  29%  { transform: rotateY(180deg); }
+  71%  { transform: rotateY(180deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+    .face p {
+      margin: 0 0 0.8rem;
+    }
+
+    .face p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* links: underline only on hover */
+    .face a:hover,
+    a.face:hover p {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3rem;
+    }
+
+    .label {
+      letter-spacing: 0.4rem;
+    }
+
+    /* activating glow */
+    .card.active .face {
+      background-color: moccasin;
+      box-shadow: 0 0 20px 8px moccasin, 0 0 80px 30px moccasin;
+      border: 2px dashed var(--b-color);
+    }
+    /* soft gradient per card */
+.card:nth-child(1 of .card) .face {
+  background-image: linear-gradient(160deg, white 0%, rgb(249, 243, 180) 100%);
+}
+
+.card:nth-child(2 of .card) .face {
+    background-image: linear-gradient(120deg, moccasin 0%, white 55%, rgb(249, 243, 180) 100%);
+}
+
+.card:nth-child(3 of .card) .face {
+    background-image: radial-gradient(ellipse at 50% 50%, var(--y-color) 40%, white 100%);
+
+}
+
+.card:nth-child(4 of .card) .face {
+  background-image: linear-gradient(to top, white 0%, moccasin 100%);
+}
+
+/* keep the activating glow visible: this rule must stay below the gradients */
+.card.active .face {
+  background-image: none;
+}
+  </style>
+</head>
+
+<body>
+  <div class="dot"></div>
+
+  <div class="notice top hidden">verpozinck tot dan</div>
+  <div class="notice bottom ">verpozinck tot dan</div>
+
+  <div class="titlebar">
+    <div class="track">
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+      <span class="big">LYSTERINCK</span><span class="tiny">KUNST EN INLYSTINGEN</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="flip">
+      <div class="face">
+        <p>Onderbergen 21, 9000 Gent</p>
+        <p>Open van woensdag tot en met zaterdag<br>10.00 - 12.30 uur en 13.30 - 18.00 uur</p>
+        <p><a href="mailto:info@lysterinck.com">info@lysterinck.com</a><br><a href="tel:0468097919">0468 09 79 19</a></p>
+      </div>
+      <div class="back"></div>
+    </div>
+  </div>
+
+  <div class="card now">
+    <div class="flip">
+      <a class="face" href="nu-te-zien.html">
+        <p class="label">Nu te zien bij</p>
+        <p>LYSTERINCK:</p>
+        <p>Emese Veszely</p>
+      </a>
+      <div class="back"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="flip">
+      <div class="face">
+        <p>Volg LYSTERINCK via</p>
+        <p><a href="https://example.com/nieuwsbrief">de nieuwsbrief</a></p>
+        <p>of</p>
+        <p><a href="https://mastodon.social/@LYSTERINCK">Mastodon</a></p>
+      </div>
+      <div class="back"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="flip">
+      <a class="face" href="eerder-te-zien-v2.html">
+        <p class="label">Eerder te zien bij</p>
+        <p>LYSTERINCK</p>
+      </a>
+      <div class="back"></div>
+    </div>
+  </div>
+
+  <script>
+    // red dot: set straight from the pointer event, so there is no delay
+    const dot = document.querySelector('.dot');
+    addEventListener('pointermove', e => {
+      dot.style.display = 'block';
+      dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    });
+    document.addEventListener('pointerleave', () => { dot.style.display = 'none'; });
+
+    const cards = [...document.querySelectorAll('.card')];
+    const N = cards.length, TAU = Math.PI * 2;
+    const SPEED = TAU / 60;     // idle spin: one lap in 60 seconds
+    const TURN_BASE = 1;        // seconds every turn takes at minimum
+    const TURN_PER_RAD = 0.5;   // extra seconds per radian of distance
+    const DWELL_MS = 400;       // rest this long on a card before the ring turns
+    const UNLOCK_PX = 40;       // move this far after landing before a new hover counts
+
+    let rot = 0, turn = null, last = performance.now();
+    let px = -1, py = -1, dwellCard = null, dwellStart = 0;
+    let locked = false, lockX = 0, lockY = 0, glowCard = null;
+
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; });
+    document.addEventListener('pointerleave', () => { px = -1; py = -1; });
+
+    const cardAt = (x, y) => {
+      if (x < 0) return null;
+      const el = document.elementFromPoint(x, y);
+      return el ? el.closest('.card') : null;
+    };
+
+    const deltaTo = c => {
+      const goal = -cards.indexOf(c) * TAU / N;
+      let d = (((goal - rot) % TAU) + TAU) % TAU;
+      if (d > Math.PI) d -= TAU;
+      return d;
+    };
+
+    const setGlow = c => {
+      if (c === glowCard) return;
+      if (glowCard) glowCard.classList.remove('active');
+      if (c) c.classList.add('active');
+      glowCard = c;
+    };
+
+    function frame(now) {
+      const dt = Math.min((now - last) / 1000, 0.1); last = now;
+      const under = cardAt(px, py);
+
+      if (turn) {
+        // linear turn, no easing
+        const t = Math.min(1, (now - turn.start) / 1000 / turn.dur);
+        rot = turn.from + (turn.to - turn.from) * t;
+        if (t === 1) {
+          rot = ((turn.to % TAU) + TAU) % TAU;
+          turn = null;
+          locked = true; lockX = px; lockY = py;
+          dwellCard = null;
+          setGlow(null);
+        }
+      } else {
+        if (locked && Math.hypot(px - lockX, py - lockY) > UNLOCK_PX) locked = false;
+
+        if (under) {
+          if (!locked) {
+            if (under !== dwellCard) {
+              dwellCard = under;
+              dwellStart = now;
+              setGlow(Math.abs(deltaTo(under)) > 0.02 ? under : null);
+            } else if (now - dwellStart >= DWELL_MS) {
+              const d = deltaTo(under);
+              if (Math.abs(d) > 0.02) {
+                turn = { from: rot, to: rot + d, start: now, dur: TURN_BASE + TURN_PER_RAD * Math.abs(d) };
+              } else setGlow(null);
+              dwellCard = null;
+            }
+          } else {
+            setGlow(null);
+          }
+        } else {
+          dwellCard = null;
+          setGlow(null);
+          rot += SPEED * dt;
+        }
+      }
+
+      const w = innerWidth, h = innerHeight;
+      const cx = w / 2, cy = h * 0.46, rx = w * 0.28, ry = h * 0.22;
+
+      cards.forEach((c, i) => {
+        const a = rot + i * TAU / N;
+        const x = cx - rx * Math.sin(a);
+        const y = cy + ry * Math.cos(a);
+        const s = 1.0 + 0.2 * Math.cos(a);   // 0.8 at the back, 1.2 at the front
+        c.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s})`;
+        c.style.zIndex = Math.round(Math.cos(a) * 100) + 100;
+      });
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    // click on "Nu te zien": the other three cards flip, one after the other
+    const flips = cards.filter(c => !c.classList.contains('now')).map(c => c.querySelector('.flip'));
+    let flipsBusy = 0;
+
+    document.querySelector('.now .face').addEventListener('click', e => {
+      e.preventDefault();
+      if (flipsBusy) return;
+      flips.forEach((f, i) => {
+        flipsBusy++;
+        f.style.animationDelay = `${i * 0.6}s`;
+        f.classList.add('flipping');
+        f.addEventListener('animationend', () => {
+          f.classList.remove('flipping');
+          flipsBusy--;
+        }, { once: true });
+      });
+    });
+  </script>
+</body>
+
+</html>

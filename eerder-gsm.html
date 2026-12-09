@@ -224,8 +224,11 @@
 }
 
     /* ---------- MOBILE: phones and touch screens ---------- */
-    @media (max-width: 700px) /*, (pointer: coarse)*/ {
-
+    @media (max-width: 700px), (pointer: coarse) {
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
       /* vertical scroll */
       .strip {
         flex-direction: column;
@@ -233,7 +236,7 @@
         gap: 5rem;
         height: 100vh;
         height: 100dvh;
-        padding: 6.5rem 1rem 8rem 1rem;
+        padding: 9rem 1rem 8rem 1rem;
         overflow-x: hidden;
         overflow-y: auto;
       }

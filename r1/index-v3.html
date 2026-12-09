@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style>
+    @font-face {
+      font-family: Nexa;
+      src: url(Nexa\ Bold.otf);
+    }
+
+    :root {
+      --b-color: rgb(37, 44, 123);
+      --y-color: rgb(249, 243, 180);
+    }
+
+    body {
+      background-color: var(--y-color);
+      font-family: Nexa;
+      color: var(--b-color);
+      colr: darkcyan;
+      letter-spacing: 0.1rem;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 3rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      background-imge: url(shopwindow.png);
+      background-image: linear-gradient(to bottom, var(--y-color), var(--y-color), moccasin, moccasin, var(--y-color));
+      height: calc(100vh - 6rem);
+    }
+
+    h1 {
+      font-size: 90px;
+      letter-spacing: 4rem;
+      display: inline;
+      text-align: center;
+    }
+
+
+    a {
+      text-decoration: none;
+    }
+
+    svg {
+      width: 50vw;
+      height: 60vh;
+    }
+
+    text {
+      text-decoration: none;
+      font: 14px, Nexa;
+      text-transform: uppercase;
+      fill: var(--b-color);
+    }
+
+    .line {
+      fill: none;
+      stroke: var(--b-color);
+      stroke-width: 2;
+      pointer-events: none;
+    }
+
+    .linemail {
+      fill: none;
+      stroke: transparent;
+      pointer-events: none;
+    }
+
+    .header {
+      padding: 1rem;
+      text-align: center;
+
+    }
+
+    .title {
+      text-align: center;
+
+    }
+
+    .caption {
+      letter-spacing: 0.7rem;
+      text-align: center;
+
+    }
+
+    .main {
+      display: flex;
+    }
+    .current-event {
+      position: relative;
+      margin: 2rem;
+      text-align: center;
+      color: var(--y-color);
+      background-color: var(--b-color);
+      padding: 2rem;
+      width: 20rem;
+      border-radius: 50%;
+      box-shadow: inset 0px 0px 30px 30px transparent;
+    }
+
+    .letter {
+      border: 2px solid var(--b-color);
+      border-radius: 10px;
+      width: 300px;
+      padding-bottom: 1rem;
+      padding-top: 1rem;
+      padding-left: 3px;
+      padding-right: 3px;
+      margin: 1rem;
+      text-align: center;
+    }
+
+    .archive {
+      border: 2px solid var(--b-color);
+      border-top-left-radius: 50%;
+      border-top-right-radius: 50%;
+      width: 100px;
+      padding-bottom: 0.5rem;
+      padding-top: 1rem;
+      padding-left: 3px;
+      padding-right: 3px;
+      text-align: center;
+      margin: 1rem;
+    }
+
+    .nav {
+      position: fixed;
+      top: 40rem;
+      left: 55rem;
+      display: flex;
+      height: 200PX;
+    }
+
+    .poster {
+      position: fixed;
+      top: 10rem;
+      left: 55rem;
+    }
+
+    .binocular {
+
+      margin: auto;
+      right: 5rem;
+      top: 15rem;
+    --r: 8rem;
+      width: calc(400px + 4rem);
+      height: calc(var(--r) * 2);
+      background: var(--b-color);
+      -webkit-mask:
+        radial-gradient(circle var(--r) at var(--r) 50%, #000 99%, transparent 100%),
+        radial-gradient(circle var(--r) at calc(100% - var(--r)) 50%, #000 99%, transparent 100%);
+      mask:
+        radial-gradient(circle var(--r) at var(--r) 50%, #000 99%, transparent 100%),
+        radial-gradient(circle var(--r) at calc(100% - var(--r)) 50%, #000 99%, transparent 100%);
+      color: var(--y-color);
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .binocular:hover {
+      background: url(wallview.png) center / cover no-repeat;
+    }
+  </style>
+  <meta charset="UTF-8" />
+  <title>v2 LYSTERINCK</title>
+</head>
+
+<body>
+  <div class="header">
+    <div class="caption">
+      KUNST EN INLYSTINGEN
+    </div>
+    <div class="title">
+      <h1>LYSTERINCK</h1>
+    </div>
+  </div>
+  <div class="main">
+    <svg id="s">
+      <path id="ring" fill="none" stroke="transparent" stroke-width="70" pointer-events="none" />
+      <path id="inner" fill="none" stroke="none" />
+      <path id="v" class="linemail" />
+      <g id="lines"></g>
+
+      <text style="text-transform: uppercase;">
+        <textPath id="vt" href="#v">N I E U W S B R I E F ?
+          <animate id="av" attributeName="startOffset" dur="30s" repeatCount="indefinite" />
+        </textPath>
+      </text>
+
+      <text id="ta">
+        <textPath id="a" href="#ring">ONDERBERGEN 21, 9000 GENT ◌ OPEN VAN WOENSDAG TOT EN MET ZATERDAG ◌ 10.00 - 12.30
+          UUR EN 13.30 - 18.00 UUR ◌ VOOR MEER INFORMATIE EN RICHTPRYZEN: <a
+            href="mailto:info@lysterinck.com">INFO@LYSTERINCK.COM</a> OF <a href="tel:0468097919">0468 09 79 19</a> ◌
+          MAX. FORMAAT: ONGEVEER 100 X 120 CM ◌ VOLG LYSTERINCK VIA <a
+            href="https://mastodon.social/@LYSTERINCK">MASTODON</a> ◌&#160;
+          <animate id="aa" attributeName="startOffset" dur="120s" repeatCount="indefinite" />
+        </textPath>
+      </text>
+      <text>
+        <textPath id="b" href="#ring">ONDERBERGEN 21, 9000 GENT ◌ OPEN VAN WOENSDAG TOT EN MET ZATERDAG ◌ 10.00 - 12.30
+          UUR EN 13.30 - 18.00 UUR ◌ VOOR MEER INFORMATIE EN RICHTPRYZEN: <a
+            href="mailto:info@lysterinck.com">INFO@LYSTERINCK.COM</a> OF <a href="tel:0468097919">0468 09 79 19</a> ◌
+          MAX. FORMAAT: ONGEVEER 100 X 120 CM ◌ VOLG LYSTERINCK VIA <a
+            href="https://mastodon.social/@LYSTERINCK">MASTODON</a> ◌&#160;
+          <animate id="ab" attributeName="startOffset" dur="120s" repeatCount="indefinite" />
+        </textPath>
+      </text>
+    </svg>
+    <div class="binocular">
+      <p>
+        NU TE ZIEN BY LYSTERINCK:
+        <br>
+        EMESE VESZELY
+        <br>
+        WELKOM!
+      </p>
+    </div>
+  </div>
+</body>
+<script>
+  const $ = id => document.getElementById(id);
+  const s = $('s');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function ringPath(w, h, m, r) {
+    return `M${w / 2} ${m} H${w - m - r} A${r} ${r} 0 0 1 ${w - m} ${m + r} V${h - m - r} A${r} ${r} 0 0 1 ${w - m - r} ${h - m} H${m + r} A${r} ${r} 0 0 1 ${m} ${h - m - r} V${m + r} A${r} ${r} 0 0 1 ${m + r} ${m} Z`;
+  }
+
+  function build() {
+    const w = s.clientWidth, h = s.clientHeight, m = 20, r = 40, d = 5;
+    s.pauseAnimations();
+    s.setCurrentTime(0);
+    s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+    const dRing = ringPath(w, h, m, r);
+    const dInner = ringPath(w, h, m + d, r - d);
+    $('ring').setAttribute('d', dRing);
+    $('inner').setAttribute('d', dInner);
+
+    // the V, as fractions of the frame
+    $('v').setAttribute('d',
+      `M${w * .06} ${h * .1} L${w * .42} ${h * .62} Q${w * .5} ${h * .74} ${w * .58} ${h * .62} L${w * .94} ${h * .1}`);
+    const vLen = $('v').getTotalLength();
+    const vWord = $('vt').getComputedTextLength();
+    $('av').setAttribute('values', `0;${vLen - vWord};0`);
+
+    const P = $('ring').getTotalLength();
+    const P2 = $('inner').getTotalLength();
+    const k = P2 / P;
+
+    $('a').setAttribute('textLength', P);
+    $('b').setAttribute('textLength', P);
+    $('aa').setAttribute('from', 0); $('aa').setAttribute('to', -P);
+    $('ab').setAttribute('from', P); $('ab').setAttribute('to', 0);
+
+    const n = Math.ceil(P), xs = [], ys = [];
+    for (let i = 0; i <= n; i++) {
+      const q = $('ring').getPointAtLength(i * P / n);
+      xs.push(q.x); ys.push(q.y);
+    }
+    const along = pt => {
+      let best = 0, bd = Infinity;
+      for (let i = 0; i <= n; i++) {
+        const dd = (xs[i] - pt.x) ** 2 + (ys[i] - pt.y) ** 2;
+        if (dd < bd) { bd = dd; best = i; }
+      }
+      return best * P / n;
+    };
+
+    const g = $('lines');
+    g.innerHTML = '';
+    $('a').querySelectorAll('a').forEach(link => {
+      const range = document.createRange();
+      range.setStart($('a'), 0);
+      range.setEndBefore(link);
+      const i0 = range.toString().replace(/\s+/g, ' ').length;
+      const i1 = i0 + link.textContent.length - 1;
+      const s0 = along($('ta').getStartPositionOfChar(i0));
+      const s1 = along($('ta').getEndPositionOfChar(i1));
+      const L = (s1 - s0) * k;
+
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('class', 'line');
+      p.setAttribute('d', dInner);
+      p.setAttribute('stroke-dasharray', `${L} ${P2 - L}`);
+      const an = document.createElementNS(NS, 'animate');
+      an.setAttribute('attributeName', 'stroke-dashoffset');
+      an.setAttribute('from', -s0 * k);
+      an.setAttribute('to', -s0 * k + P2);
+      an.setAttribute('dur', '120s');
+      an.setAttribute('repeatCount', 'indefinite');
+      p.appendChild(an);
+      g.appendChild(p);
+    });
+
+    s.unpauseAnimations();
+  }
+
+  build();
+  document.fonts.ready.then(build);
+  addEventListener('resize', build);
+
+  s.addEventListener('mousemove', e => {
+    const p = s.createSVGPoint();
+    p.x = e.clientX; p.y = e.clientY;
+    const pt = p.matrixTransform(s.getScreenCTM().inverse());
+    $('ring').isPointInStroke(pt) ? s.pauseAnimations() : s.unpauseAnimations();
+  });
+  s.addEventListener('mouseleave', () => s.unpauseAnimations());
+</script>
+
+</html>
