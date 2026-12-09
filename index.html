@@ -288,6 +288,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.4s ease;
+              text-align: center;
     }
 
     .flip.flipped .form-back form {
@@ -316,7 +317,6 @@
       letter-spacing: 0.1rem;
       outline: none;
     }
-
     .form-back button {
       padding: 0.5rem 1.4rem;
       background: transparent;
@@ -358,23 +358,7 @@
         overflow: visible;
         padding: 7rem 1rem 8rem;
       }
-
-      /* fading bars at the top and bottom of the screen */
-      body::before,
-      body::after {
-        content: "";
-        position: fixed;
-        left: 0;
-        right: 0;
-        pointer-events: none;
-        z-index: 500;
-      }
-
-      body::after {
-        bottom: 0;
-        height: 4rem;
-        background: linear-gradient(to top, var(--y-color) 0, transparent 100%);
-      }
+   
 
       .titlebar {
         top: 0;
@@ -508,11 +492,10 @@
       </div>
       <div class="back form-back">
         <form id="nlform" action="https://app.keila.io/forms/nfrm_PVg6G79N" method="post" target="keila">
-          <h1>LYSTERINCK</h1>
-          <label for="contact_email">Email</label>
-          <input autocomplete="email" id="contact_email" name="contact[email]" type="email" required>
+          <label for="contact_email">OP DE HOOGTE BLYVEN VAN TENTOONSTELLINGEN EN DE JAARLYKSE STOCKVERKOOP?</label>
+          <input autocomplete="email" id="contact_email" name="contact[email]" placeholder=" VUL HIER JE E-MAILADRES IN" type="email" required>
           <input aria-hidden="true" autocomplete="off" name="h[url]" style="display: none">
-          <button>Submit</button>
+          <button>mail me</button>
         </form>
       </div>
     </div>
