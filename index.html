@@ -25,16 +25,16 @@
     body {
       margin: 0;
       background-color: var(--y-color);
+      background-image: linear-gradient(to bottom, var(--y-color), var(--y-color), moccasin, moccasin, var(--y-color), white);
+      height: calc(100vh - 6rem);
       font-family: Nexa;
       color: var(--b-color);
       letter-spacing: 0.4rem;
       font-size: 12px;
-      line-height: 2;
+      line-height: 1.5;
       padding: 3rem;
       text-decoration: none;
       text-transform: uppercase;
-      background-image: linear-gradient(to bottom, var(--y-color), var(--y-color), moccasin, moccasin, var(--y-color), white);
-      height: calc(100vh - 6rem);
       overflow: hidden;
     }
 
@@ -48,20 +48,10 @@
       color: inherit;
     }
 
-    /* red dot that follows the cursor */
-    .dot {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 12px;
-      height: 12px;
-      margin: -6px 0 0 -6px;
-      border-radius: 50%;
-      background: red;
-      pointer-events: none;
-      z-index: 2000;
-      display: none;
+    a:hover {
+      color: red;
     }
+
 
     /* temporary banners (top and bottom): add the class "hidden" to one,
        or "no-notice" on <body> to turn off both at once */
@@ -72,8 +62,8 @@
       height: 2rem;
       line-height: 2rem;
       text-align: center;
-      background: moccasin;
-      color: var(--b-color);
+      background: var(--b-color);
+      color: var(--y-color);
       letter-spacing: 0.67rem;
       z-index: 1000;
     }
@@ -102,7 +92,6 @@
       z-index: 1000;
       font-size: 20px;
       letter-spacing: 0.67rem;
-      margin-right: -0.7rem;
     }
 
     .big {
@@ -218,14 +207,6 @@
       margin-bottom: 0;
     }
 
-    /* links: underline only on hover */
-    .face a:hover,
-    a.face:hover p {
-      /* text-decoration: underline;
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 0.25rem; */
-      color: red;
-    }
 
     .label {
       letter-spacing: 0.4rem;
@@ -241,11 +222,7 @@
 
     }
 
-    .nofont {
-      font-family: Arial, Helvetica, sans-serif;
-      letter-spacing: normal;
-      color: transparent;
-    }
+
 
     /* newsletter card: opens to the form */
     .flip.flipped {
@@ -288,7 +265,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.4s ease;
-              text-align: center;
+      text-align: center;
     }
 
     .flip.flipped .form-back form {
@@ -317,10 +294,14 @@
       letter-spacing: 0.1rem;
       outline: none;
     }
-    input::placeholder{
-color: rgb(244, 208, 146);        /* stops iOS from zooming in on the field */
-     letter-spacing: 0.2rem;
-    text-align: center; }
+
+    input::placeholder {
+      color: rgb(244, 208, 146);
+      /* stops iOS from zooming in on the field */
+      letter-spacing: 0.2rem;
+      text-align: center;
+    }
+
     .form-back button {
       padding: 0.5rem 1.4rem;
       background: transparent;
@@ -337,15 +318,8 @@ color: rgb(244, 208, 146);        /* stops iOS from zooming in on the field */
     }
 
     /* ---------- MOBILE: phones and touch screens ---------- */
-    @media (max-width: 700px)
-    /*, (pointer: coarse) */
-      {
-
-      .dot {
-        display: none !important;
-      }
-
-      /* the page scrolls vertically, the ring becomes a list */
+    @media (max-width: 700px), (pointer: coarse)  {
+   
       html {
         overflow: auto;
         -webkit-text-size-adjust: 100%;
@@ -362,7 +336,7 @@ color: rgb(244, 208, 146);        /* stops iOS from zooming in on the field */
         overflow: visible;
         padding: 7rem 1rem 8rem;
       }
-   
+
 
       .titlebar {
         top: 0;
@@ -400,12 +374,10 @@ color: rgb(244, 208, 146);        /* stops iOS from zooming in on the field */
       .card:nth-child(4 of .card) {
         order: 2;
       }
-
       /* nu te zien */
       .card:nth-child(3 of .card) {
         order: 3;
       }
-
       /* volg ons */
       .card:nth-child(2 of .card) {
         order: 4;
@@ -429,18 +401,11 @@ color: rgb(244, 208, 146);        /* stops iOS from zooming in on the field */
         font-size: 16px;
         /* stops iOS from zooming in on the field */
       }
-     
+
       p.tightline {
         letter-spacing: 0.2rem;
       }
 
-      /* no hover on touch, so links are always underlined 
-      .face a,
-      a.face p {
-        text-decoration: underline;
-        text-decoration-thickness: 1.5px;
-        text-underline-offset: 0.25rem;
-      }*/
     }
   </style>
 </head>
@@ -497,7 +462,8 @@ color: rgb(244, 208, 146);        /* stops iOS from zooming in on the field */
       <div class="back form-back">
         <form id="nlform" action="https://app.keila.io/forms/nfrm_PVg6G79N" method="post" target="keila">
           <label for="contact_email">OP DE HOOGTE BLYVEN VAN TENTOONSTELLINGEN EN DE JAARLYKSE STOCKVERKOOP?</label>
-          <input autocomplete="email" id="contact_email" name="contact[email]" placeholder=" VUL HIER JE E-MAILADRES IN" type="email" required>
+          <input autocomplete="email" id="contact_email" name="contact[email]" placeholder=" VUL HIER JE E-MAILADRES IN"
+            type="email" required>
           <input aria-hidden="true" autocomplete="off" name="h[url]" style="display: none">
           <button>mail me</button>
         </form>
@@ -522,13 +488,6 @@ color: rgb(244, 208, 146);        /* stops iOS from zooming in on the field */
     const mq = matchMedia('(max-width: 700px), (pointer: coarse)');
     mq.addEventListener('change', () => location.reload());
 
-    // red dot: set straight from the pointer event, so there is no delay
-    const dot = document.querySelector('.dot');
-    addEventListener('pointermove', e => {
-      dot.style.display = 'block';
-      dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-    });
-    document.addEventListener('pointerleave', () => { dot.style.display = 'none'; });
 
     const cards = [...document.querySelectorAll('.card')];
     const N = cards.length, TAU = Math.PI * 2;
@@ -690,7 +649,6 @@ color: rgb(244, 208, 146);        /* stops iOS from zooming in on the field */
 
     // the last character of every link gets no letter-spacing, so the underline ends under it
     function fixEnds(el) {
-      // collect the visible text pieces and line breaks of the link, in order
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
       const items = [];
       let n;
@@ -711,7 +669,6 @@ color: rgb(244, 208, 146);        /* stops iOS from zooming in on the field */
         node.after(span);
       });
     }
-
     document.querySelectorAll('.face a, a.face p, a.name, .return, button').forEach(fixEnds);
   </script>
 </body>
