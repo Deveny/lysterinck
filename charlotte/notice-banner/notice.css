@@ -1,0 +1,74 @@
+/* Verlof-tekst in te vullen tussen aanhalingstekens hieronder. Type enkel een spatie bij onzichtbare banner. */
+:root {
+    --notice-text: "verlof voor altijd";
+}
+
+
+/* Opacity veranderen: 0 = banner onzichtbaar; 1 = banner zichtbaar */
+.notice {
+    opacity: 1;
+}
+
+
+.notice {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 2rem;
+    line-height: 2rem;
+    text-align: center;
+    background: var(--b-color);
+    color: var(--y-color);
+    letter-spacing: 0.67rem;
+    z-index: 2000;
+}
+
+.notice.top {
+    top: 0;
+    display: none;
+}
+
+.notice.bottom {
+    bottom: 0;
+    display: block;
+}
+
+
+.notice::after {
+    content: var(--notice-text);
+}
+
+
+
+
+@media (max-width: 700px),
+(pointer: coarse) {
+    .notice.bottom {
+        bottom: 0;
+        display: none;
+    }
+
+    .notice.top {
+        display: block;
+    }
+
+    .notice {
+        letter-spacing: 0.4rem;
+        z-index: 2000;
+        top: 0;
+        font-size: 11px;
+    }
+}
+
+/* Bij een onzichtbare banner: 
+verplaats de het sterretje en de schuine lijn NA deze zin onder de volgende coderegels die beginnen met een punt  */
+
+.strip { padding-bottom: 5rem;}
+.return { bottom: 5rem }
+@media (max-width: 700px),(pointer: coarse) {
+.archivepage { padding-top: 2rem;}
+.indexpage { padding-top: 6.5rem; }
+.titlebar { top: 2rem;}  }
+
+/* Bij een zichtbare banner: 
+verplaats de het sterretje en de schuine lijn VOOR deze zin op regel 60 na het woord 'punt'  */

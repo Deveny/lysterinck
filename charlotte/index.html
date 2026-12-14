@@ -18,12 +18,7 @@
       --y-color: rgb(249, 243, 180);
     }
 
-    html {
-      overflow: hidden;
-    }
-
     body {
-      margin: 0;
       background-color: var(--y-color);
       background-image: linear-gradient(to bottom, white, lightgray, lightgray, moccasin, var(--y-color), white);
       height: calc(100vh - 6rem);
@@ -35,19 +30,58 @@
       padding: 3rem;
       text-decoration: none;
       text-transform: uppercase;
-      overflow: hidden;
     }
 .manual{
   max-width: 35rem;
+  padding-bottom: 2rem;
 }
     a {
-      text-decoration: none;
       color: inherit;
+      text-underline-offset: 2px;
+
     }
 span{
   text-transform: none;
   color: red;
 }
+ .shot {
+      display: none;
+      position: fixed;
+      top: 50%;
+      right: 3rem;
+      transform: translateY(-50%);
+      width: calc(100vw - 44rem);
+      max-height: 80vh;
+      object-fit: contain;
+      background: white;
+      border: 2px dashed var(--b-color);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hint:hover .shot,
+    .hint:focus .shot {
+      display: block;
+    }
+.hint {
+      border: 1px solid red;
+      border-radius: 50%;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    /* narrow screens: no room on the right, so the screenshot sits at the bottom */
+    @media (max-width: 60rem) {
+      .shot {
+        top: auto;
+        bottom: 1rem;
+        right: 1rem;
+        left: 1rem;
+        width: auto;
+        max-height: 40vh;
+        transform: none;
+      }
+    }
   </style>
 </head>
 
@@ -75,29 +109,88 @@ Let erop dat de extensie niet <span>.JPG</span>, <span>.jpg</span> of <span>.png
   Wanneer je computer vervolgens vraagt of je de afbeeldingen wil vervangen klik 'ja'. 
   Je kan ook de oude 3 afbeeldingen verwijderen en de nieuwe 3 daarna plakken. 
 </p>
-<h4>Aanpassingen doorvoeren via Github Desktop</h4>
+<h4 id="pushorigin">Aanpassingen doorvoeren via Github Desktop</h4>
 <p>
-  Open het programma <span>github desktop</span> en bekijk in de rechterkolom of je website map geopen of geselecteerd is. Dit gebeurt vaak automatisch als je slechts 1 webproject hebt.
+  Open het programma <span>github desktop</span> en bekijk in de linkerbovenhoek of je website map geopen of geselecteerd is. Dit gebeurt vaak automatisch als je slechts 1 webproject hebt.
 </p>
 <ol>
-  <li>Vul een <span>summary</span> in de rechterkolom beneden. Kies een kort woord of een datum met een woord om je later te herinneren over welke aanpassing dit ging. In deze rechterkolom kan je de aanpassingen bekijken die gebeurd zijn in de lokale sitemap.</li>
-  <li>Na het invullen van een geldige summary, wordt de onderste <span>commit-knop</span> ook beschikbaar. Klik hierop. De rechterkolom zal nu leeg worden de aanpassingen zijn klaargemaakt om up te loaden.</li>
-  <li>Druk op <span>push origin</span> in de bovenste horizontale balk.</li>
+  <li>Vul een <span class="hint" tabindex="0">summary<img class="shot" src="/assets/manualshots/summary.png"></span> in de linkerkolom beneden. Kies een kort woord of een datum met een woord om je later te herinneren over welke aanpassing dit ging. In deze linkerkolom kan je de aanpassingen bekijken die gebeurd zijn in de lokale sitemap.</li>
+  <li>Na het invullen van een geldige summary, wordt de onderste <span class="hint" tabindex="0">commit-knop<img class="shot" src="/assets/manualshots/commit.png"></span> ook beschikbaar. Klik hierop. De linkerkolom zal nu leeg worden de aanpassingen zijn klaargemaakt om up te loaden.</li>
+  <li>Druk op <span class="hint" tabindex="0">push origin<img class="shot" src="/assets/manualshots/pushorigin.png"></span> in de bovenste horizontale balk.</li>
 </ol>
 </p>
 
+
+
+<h2>
+  Verlof-Banner
+</h2>
+<h4>Banner zichtbaar maken en boodschap aanpassen</h4>
+<ol>
+  <li>Open het document <span>notice.css</span> in een tekstverwerkingsprogramma.</li>
+  <li>Vul een korte boodschap in tussen de dubbele aanhalingstekens op regel 3 na het <span>--notice-text:</span>. Denk zeker aan de schermbreedte van een gsm. De tekst wordt weergeven over slechts één regel. </li>
+  <li>Verander op regel 9 de <span>opacity</span> naar <span>1</span>.</li>
+  <li>Onderaan de tekst zal je een blokje code dat uitgecommentariëerd is opnieuw moeten activeren. <br>Een <span>comment</span> of opmerking in een css-document staat steeds tussen <span>/*</span> (een schuine streep en een sterretje) en <span>*/</span> (een sterretje en een schuine streep). Dit soort comment kan over meerdere regels plaats vinden. Zorg ervoor dat je bij het zichtbaar maken van de banner de volgende code niet gecommentariëerd staat tussen de schuine lijnen en sterren: 
+ <br> 
+ <span> .archivepage {padding-top: 2rem;}</span><br> 
+ <span>.indexpage {padding-top: 6.5rem;}</span><br> 
+ <span>.titlebar {top: 2rem;}</span><br>
+ <span>.strip{padding-bottom: 5rem;}</span><br>
+ <span>.return{bottom:5rem}</span><br>
+ Boven en onder deze tekst staan wel informatieve comments. 
+    </li>
+        <li>Nadat je dit bestand hebt opgeslagen, kan je opnieuw je lokale aanpassingen doorvoeren via Github Desktop, zie <a href="#pushorigin">hierboven</a></li>
+
+</ol>
+<h4>Banner onzichtbaar maken (geen boodschap)</h4>
+<ol>
+  <li>Open het document <span>notice.css</span> in een tekstverwerkingsprogramma.</li>
+  <li>Verwijder de boodschap tussen de dubbele aanhalingstekens op regel 3 na het <span>--notice-text:</span>. Laat de aanhalingstekens staan en zet er een spatie tussen. </li>
+  <li>Verander op regel 9 de <span>opacity</span> naar <span>0</span>.</li>
+  <li>Onderaan de tekst zal je een blokje code uitgecommentariëren. <br>Een <span>comment</span> of opmerking in een css-document staat steeds tussen <span>/*</span> (een schuine streep en een sterretje) en <span>*/</span> (een sterretje en een schuine streep). 
+    Dit soort comment kan over meerdere regels plaats vinden. 
+    Zorg ervoor dat je bij het zichtbaar maken van de banner de volgende code gecommentariëerd staat tussen de schuine lijnen en sterren: 
+ <br> 
+ <span> .archivepage {padding-top: 2rem;}</span>
+ <br> 
+ <span>.indexpage {padding-top: 6.5rem;}
+</span>
+ <br> 
+ <span>.titlebar {top: 2rem;}</span><br>
+ Boven en onder deze tekst staan wel informatieve comments. Je kan de <span>*/</span> na het woord 'punt' in de comment op regel 60 knippen en plakken vlak onder het blokje code. 
+<br>Zo hoort dit blokje code nu ook bij de comment en wordt deze niet gelezen door de browser.
+    </li>
+    <li>Nadat je dit bestand hebt opgeslagen, kan je opnieuw je lokale aanpassingen doorvoeren via Github Desktop, zie <a href="#pushorigin">hierboven</a></li>
+</ol>
+
+<h2>Nieuwe expo toevoegen aan archiefpagina</h2>
+<p>Een nieuwe expo toevoegen heeft twee stappen: de code van de archiefpagina aanpassen + nieuwe afbeeldingen uploaden.</p>
+<h4>1. Afbeeldingen van een nieuwe expo uploaden</h4>
+<p>
+  Kies 3 afbeeldingen per expo. Laad deze afbeeldingen op in de map <span>foto</span> in de map <span>assets</span>. 
+    Zorg ervoor dat de naam begint met een jaartal zonder spaties, zonder letters met accenten - é van Lembé is niet mogelijk.
+  Let erop dat de extensie hier niet <span>.JPG</span>, <span>.jpeg</span> of <span>.png</span> is maar <span>wel .jpg</span>! 
+</p>
+<h4>2. Code van de archiefpagina aanpassen</h4>
+<ol>
+  <li>Open het document <span>eerder-te-zien.html</span> in een tekstverwerkingsprogramma.</li>
+  <li>Ga naar regel 395 of naar de regel met<span> < main class="strip" ></span>. 
+  Hieronder staat een uitgecommentariëerd stukje code tussen <span> < !-- </span> en <span>-- ></span>. 
+  Dit is hoe je in een html-document commentaar of notities voor menselijke ontwikkelaars kan noteren. Dit wordt niet gelezen door de browser.</li>
+  <li>Kopiëer deze code van een voorbeeld-expo tussen de commenthaakjes en plak deze onder de commenthaakjes boven de andere tentoonstellingscodes die dezelfde structuur hebben.<br>Deze code begint met <span>< div class="show" ></span> en eindigt met <span>< / div ></span></li>
+<li>Vervang de bestandsnamen, website-link van de kunstenaar, kunstenaarsnamen en alt-text met de juiste informatie in je nieuwe geplakte code.</li>
+<li>Om het overzicht te bewaren plaats je best zelf een nieuwe comment boven de code van deze nieuwe expo met het jaartal een andere referentie, zie blokken codes daaronder van de vorige tentoonstellingen.</li>
+    <li>Nadat je dit bestand hebt opgeslagen, kan je opnieuw je lokale aanpassingen doorvoeren via Github Desktop, zie <a href="#pushorigin">hierboven</a></li>
+</ol>
 <h2>Belangrijke handelingen na online bewerking van de sitemap</h2>
 <p>
-  Open het programma <span>github desktop</span> en bekijk in de rechterkolom of je website map geopen of geselecteerd is. Dit gebeurt vaak automatisch als je slechts 1 webproject hebt.
+  Open het programma <span>github desktop</span> en bekijk in de linkerbovenhoek of je website map geopen of geselecteerd is. Dit gebeurt vaak automatisch als je slechts 1 webproject hebt.
 </p>
-In de bovenste balk waar je normaal gezien de knop <span>push origin</span> ziet, staat normaal gezien als de sitemap op je computer identiek dezelfde is al online <span>fetch origin</span> maar soms na een online aanpassing door jezelf of iemand anders die toegang tot je repository heeft kan hier <span>pull origin</span> staan. In dit geval klik je hierop en past Github de online aanpassingen toe op je lokale map. 
+In de bovenste balk waar je normaal gezien de knop <span>push origin</span> ziet, staat normaal gezien als de sitemap op je computer identiek dezelfde is als online <span>fetch origin</span> maar soms na een online aanpassing door jezelf of iemand anders die toegang tot je repository heeft kan hier <span>pull origin</span> staan. In dit geval klik je hierop en past Github de online aanpassingen toe op je lokale map. 
 </p>
-</div>
 
+ </div>
 
-
-
- 
 </body>
 
 </html>

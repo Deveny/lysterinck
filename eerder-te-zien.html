@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LYSTERINCK</title>
   <link rel="icon" href="assets/lysterinck.ico" sizes="any">
-
   <style>
     @font-face {
       font-family: Nexa;
@@ -33,7 +32,7 @@
       background-image: linear-gradient(to bottom, moccasin, var(--y-color), var(--y-color), moccasin, var(--y-color));
       font-family: Nexa;
       color: var(--b-color);
-      letter-spacing: 0.1rem;
+      letter-spacing: 0.4rem;
       font-size: 12px;
       line-height: 1.5;
       text-decoration: none;
@@ -56,35 +55,6 @@
     }
 
 
-    /* temporary banners (top and bottom): add the class "hidden" to one,
-       or "no-notice" on <body> to turn off both at once */
-    .notice {
-      position: fixed;
-      left: 0;
-      right: 0;
-      height: 2rem;
-      line-height: 2rem;
-      text-align: center;
-      background: var(--b-color);
-      color: var(--y-color);
-      letter-spacing: 0.67rem;
-      z-index: 1000;
-    }
-
-    .notice.top {
-      top: 0;
-    }
-
-    .notice.bottom {
-      bottom: 0;
-    }
-
-    .notice.hidden,
-    body.no-notice .notice {
-      display: none;
-    }
-
-    /* scrolling title: every element has the same gap after it */
     .titlebar {
       position: fixed;
       top: 3rem;
@@ -129,7 +99,7 @@
     .return {
       position: fixed;
       left: 4rem;
-      bottom: 2.5rem;
+      bottom: 3rem;
       letter-spacing: 0.4rem;
       z-index: 100;
     }
@@ -145,7 +115,7 @@
       height: 100%;
       padding-top: 7.5rem;
       padding-left: 4rem;
-      padding-bottom: 2.5rem;
+      padding-bottom: 3rem;
       overflow-x: auto;
       overflow-y: hidden;
     }
@@ -238,13 +208,14 @@
       a:not(.titlebar a) {
         color: var(--b-color);
         text-decoration: underline;
-     text-decoration-thickness: 1.5px;
-text-underline-offset: 3px;
-
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 3px;
       }
-        a:not(.titlebar a):hover {
+
+      a:not(.titlebar a):hover {
         color: var(--b-color);
       }
+
       .titlebar {
         top: 0;
         padding-top: 0.8rem;
@@ -267,6 +238,7 @@ text-underline-offset: 3px;
       .track span {
         padding-right: 5rem;
       }
+
 
       /* vertical scroll */
       .strip {
@@ -343,9 +315,10 @@ text-underline-offset: 3px;
       .name {
         display: block;
       }
+
       .name+.name::before {
-      content: "";
-    }
+        content: "";
+      }
 
       /* return: on the fading bar at the bottom */
       .return {
@@ -368,12 +341,14 @@ text-underline-offset: 3px;
       display: none;
     }
   </style>
+  <link rel="stylesheet" href="charlotte/notice-banner/notice.css" />
+
 </head>
 
-<body>
+<body class="archivepage">
 
-  <div class="notice top hidden">verlof tot dan</div>
-  <div class="notice bottom hidden">verlof tot dan</div>
+  <div class="notice top"></div>
+  <div class="notice bottom"></div>
 
   <div class="titlebar">
     <a href="index.html">
@@ -394,6 +369,19 @@ text-underline-offset: 3px;
     < terug</a>
 
       <main class="strip">
+
+        <!-- VOORBEELD EXPO
+        <div class="show">
+          <div class="pics">
+            <img src="assets/foto/BESTANDNAAM.jpg" alt="Tessa R. Groenewoud">
+            <img src="assets/foto/BESTANDNAAM.jpg" alt="Tessa R. Groenewoud">
+            <img src="assets/foto/BESTANDNAAM.jpg" alt="Tessa R. Groenewoud">
+          </div>
+          <div class="names">
+            <a class="name" href="www.tessargroenewoud.be">Tessa R. Groenewoud</a>
+          </div>
+        </div>
+        -->
 
         <!-- 2026 -->
         <div class="show">
