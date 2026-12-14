@@ -25,24 +25,29 @@
     body {
       margin: 0;
       background-color: var(--y-color);
-      background-image: linear-gradient(to bottom, var(--y-color), var(--y-color), moccasin, moccasin, var(--y-color), white);
+      background-image: linear-gradient(to bottom, white, lightgray, lightgray, moccasin, var(--y-color), white);
       height: calc(100vh - 6rem);
-      font-family: Nexa;
+      font-family: Arial, Helvetica, sans-serif;
       color: var(--b-color);
-      letter-spacing: 0.2rem;
+      letter-spacing: 0.1rem;
       font-size: 12px;
-      line-height: 1.2;
+      line-height: 1.25;
       padding: 3rem;
       text-decoration: none;
       text-transform: uppercase;
       overflow: hidden;
     }
-
+.manual{
+  max-width: 35rem;
+}
     a {
       text-decoration: none;
       color: inherit;
     }
-
+span{
+  text-transform: none;
+  color: red;
+}
   </style>
 </head>
 
@@ -52,6 +57,8 @@
 <h1>
   Handleiding
 </h1>
+
+<h2>Vernieuwing promo-beelden</h2>
 <h4>
   Voorbereiding op computer
 </h4>
@@ -68,6 +75,16 @@ Let erop dat de extensie niet <span>.JPG</span>, <span>.jpg</span> of <span>.png
   Wanneer je computer vervolgens vraagt of je de afbeeldingen wil vervangen klik 'ja'. 
   Je kan ook de oude 3 afbeeldingen verwijderen en de nieuwe 3 daarna plakken. 
 </p>
+<h4>Aanpassingen doorvoeren via Github Desktop</h4>
+<p>
+  Open het programma <span>github desktop</span> en bekijk in de rechterkolom of je website map geopen of geselecteerd is. Dit gebeurt vaak automatisch als je slechts 1 webproject hebt.
+</p>
+<ol>
+  <li>Vul een <span>summary</span> in de rechterkolom beneden. Kies een kort woord of een datum met een woord om je later te herinneren over welke aanpassing dit ging. In deze rechterkolom kan je de aanpassingen bekijken die gebeurd zijn in de lokale sitemap.</li>
+  <li>Na het invullen van een geldige summary, wordt de onderste <span>commit-knop</span> ook beschikbaar. Klik hierop. De rechterkolom zal nu leeg worden de aanpassingen zijn klaargemaakt om up te loaden.</li>
+  <li>Druk op <span>push origin</span> in de bovenstaande balk </li>
+</ol>
+
 
 </p>
 </div>
