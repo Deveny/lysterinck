@@ -93,17 +93,18 @@
       overflow: hidden;
       z-index: 1000;
       font-size: 20px;
-      letter-spacing: 0.67rem;
     }
 
     .big {
       font-size: 20px;
       margin-right: -0.7em;
+      letter-spacing: 0.67rem;
     }
 
     .tiny {
       font-size: 12px;
       margin-right: -0.7rem;
+      letter-spacing: 0.67rem;
     }
 
     .track {
@@ -226,13 +227,25 @@
     }
 
     /* ---------- MOBILE: phones and touch screens ---------- */
-    @media (max-width: 700px), (pointer: coarse) {
+    @media (max-width: 700px),
+    (pointer: coarse) {
 
       html {
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
       }
- .titlebar {
+
+      a:not(.titlebar a) {
+        color: var(--b-color);
+        text-decoration: underline;
+     text-decoration-thickness: 1.5px;
+text-underline-offset: 3px;
+
+      }
+        a:not(.titlebar a):hover {
+        color: var(--b-color);
+      }
+      .titlebar {
         top: 0;
         padding-top: 0.8rem;
         /* the old gap, now inside the bar, so it gets the background too */
@@ -247,7 +260,8 @@
       }
 
       .tiny {
-        font-size: 10px;
+        font-size: 11px;
+        letter-spacing: 0.4;
       }
 
       .track span {
@@ -258,10 +272,10 @@
       .strip {
         flex-direction: column;
         align-items: stretch;
-        gap: 5rem;
+        gap: 3rem;
         height: 100vh;
         height: 100dvh;
-        padding: 9rem 1rem 8rem 1rem;
+        padding: 4rem 1rem 8rem 1rem;
         overflow-x: hidden;
         overflow-y: auto;
       }
@@ -318,15 +332,20 @@
         width: auto;
         text-align: right;
         max-width: 100%;
-        margin-bottom: 1rem;
+        margin-bottom: 0.5rem;
         font-size: 11px;
-        letter-spacing: 0.3rem;
+        line-height: 2;
+        letter-spacing: 0.4rem;
         white-space: normal;
         display: block;
       }
-.name{
-  word-break: keep-all;
-}
+
+      .name {
+        display: block;
+      }
+      .name+.name::before {
+      content: "";
+    }
 
       /* return: on the fading bar at the bottom */
       .return {

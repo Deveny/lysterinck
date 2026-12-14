@@ -48,7 +48,7 @@
       color: inherit;
     }
 
-     a:not(.titlebar a):hover {
+    a:not(.titlebar a):hover {
       color: red;
     }
 
@@ -91,17 +91,18 @@
       padding-top: 0.8rem;
       z-index: 1000;
       font-size: 20px;
-      letter-spacing: 0.67rem;
     }
 
     .big {
       font-size: 20px;
       margin-right: -0.7em;
+      letter-spacing: 0.67rem;
     }
 
     .tiny {
       font-size: 12px;
       margin-right: -0.7rem;
+      letter-spacing: 0.67rem;
     }
 
     .track {
@@ -171,10 +172,12 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-    #shopinfo-card .back{
+
+    #shopinfo-card .back {
       background: var(--y-color) url(charlotte/nu-te-zien/nu-1.jpeg) center / cover no-repeat;
     }
-    #archive-card .back{
+
+    #archive-card .back {
       background: var(--y-color) url(charlotte/nu-te-zien/nu-2.jpeg) center / cover no-repeat;
     }
 
@@ -324,27 +327,37 @@
     }
 
     /* ---------- MOBILE: phones and touch screens ---------- */
-    @media (max-width: 700px), (pointer: coarse)  {
-   
+    @media (max-width: 700px),
+    (pointer: coarse) {
+
       html {
         overflow: auto;
         -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;    
-  }
+        text-size-adjust: 100%;
+      }
 
       body {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 1.5rem;
+        gap: 1rem;
         height: auto;
         min-height: 100vh;
         min-height: 100dvh;
         overflow: visible;
-        padding: 7rem 1rem 8rem;
+        padding: 4.5rem 1rem 8rem;
       }
 
+      a:not(.titlebar a) {
+        color: var(--b-color);
+        text-decoration: underline;
+   text-decoration-thickness: 1.5px;
+text-underline-offset: 3px;
 
+      }
+       a:not(.titlebar a):hover {
+        color: var(--b-color);
+      }
       .titlebar {
         top: 0;
         padding-top: 0.8rem;
@@ -360,7 +373,8 @@
       }
 
       .tiny {
-        font-size: 10px;
+        font-size: 11px;
+        letter-spacing: 0.4;
       }
 
       .track span {
@@ -381,10 +395,12 @@
       .card:nth-child(4 of .card) {
         order: 2;
       }
+
       /* nu te zien */
       .card:nth-child(3 of .card) {
         order: 3;
       }
+
       /* volg ons */
       .card:nth-child(2 of .card) {
         order: 4;
