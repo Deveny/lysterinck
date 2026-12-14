@@ -309,6 +309,7 @@
       /* stops iOS from zooming in on the field */
       letter-spacing: 0.2rem;
       text-align: center;
+      font-size: 12px;
     }
 
     .form-back button {
@@ -325,6 +326,8 @@
     .end {
       letter-spacing: 0;
     }
+
+  
 
     /* ---------- MOBILE: phones and touch screens ---------- */
     @media (max-width: 700px),
@@ -345,7 +348,7 @@
         min-height: 100vh;
         min-height: 100dvh;
         overflow: visible;
-        padding: 4.5rem 1rem 8rem;
+        padding: 4.5rem 1rem 5rem;
       }
 
       a:not(.titlebar a) {
@@ -424,6 +427,13 @@ text-underline-offset: 3px;
         font-size: 16px;
         /* stops iOS from zooming in on the field */
       }
+       input::placeholder {
+      color: rgb(244, 208, 146);
+      /* stops iOS from zooming in on the field */
+      letter-spacing: 0.15rem;
+      text-align: center;
+      font-size: 10px;
+    }
 
       p.tightline {
         letter-spacing: 0.15rem;
@@ -497,7 +507,7 @@ text-underline-offset: 3px;
   <div class="card now">
     <div class="flip">
       <a class="face" href="nu-te-zien.html">
-        <p class="label"><span class="nofont"></span>Nu te zien:<br>Emese Veszely</p>
+        <p class="label"><span class="nu-te-zien"></span>Nu te zien:<br>Emese Veszely</p>
       </a>
       <div class="back"></div>
     </div>
