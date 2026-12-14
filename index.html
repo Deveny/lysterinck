@@ -171,6 +171,12 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
+    #shopinfo-card .back{
+      background: var(--y-color) url(charlotte/nu-te-zien/nu-1.jpeg) center / cover no-repeat;
+    }
+    #archive-card .back{
+      background: var(--y-color) url(charlotte/nu-te-zien/nu-2.jpeg) center / cover no-repeat;
+    }
 
     /* slow flip to the back, hold, and slowly back to the info */
     .flip.flipping {
@@ -243,7 +249,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: url(emese.png) center / cover no-repeat;
+      background: url(charlotte/nu-te-zien/nu-3.jpeg) center / cover no-repeat;
       opacity: 1;
       transition: opacity 0s linear 1.2s;
     }
@@ -432,7 +438,7 @@
     </a>
   </div>
 
-  <div class="card">
+  <div class="card" id="shopinfo-card">
     <div class="flip">
       <div class="face">
         <p><a href="https://osm.org/go/0EjJZxb5t?node=12391663125" target="_blank">Onderbergen 21, 9000 Gent</a></p>
@@ -445,7 +451,7 @@
   </div>
 
 
-  <div class="card">
+  <div class="card" id="archive-card">
     <div class="flip">
       <a class="face" href="eerder-te-zien.html">
         <p class="label">Eerder te zien</p>
