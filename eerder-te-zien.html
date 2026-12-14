@@ -7,7 +7,6 @@
   <title>LYSTERINCK</title>
   <link rel="icon" href="assets/lysterinck.ico" sizes="any">
 
-
   <style>
     @font-face {
       font-family: Nexa;
@@ -52,7 +51,7 @@
       color: inherit;
     }
 
-    a:hover {
+    a:not(.titlebar a):hover {
       color: red;
     }
 
@@ -130,7 +129,6 @@
       position: fixed;
       left: 4rem;
       bottom: 2.5rem;
-      padding-bottom: 15px;
       letter-spacing: 0.4rem;
       z-index: 100;
     }
@@ -228,12 +226,32 @@
     }
 
     /* ---------- MOBILE: phones and touch screens ---------- */
-    @media (max-width: 700px),
-    (pointer: coarse) {
+    @media (max-width: 700px), (pointer: coarse) {
 
       html {
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
+      }
+ .titlebar {
+        top: 0;
+        padding-top: 0.8rem;
+        /* the old gap, now inside the bar, so it gets the background too */
+        background: moccasin;
+        box-shadow: 0 0.6rem 0.8rem 0.4rem moccasin;
+        /* soft faded edge below the bar */
+        transform: translateZ(0);
+      }
+
+      .big {
+        font-size: 16px;
+      }
+
+      .tiny {
+        font-size: 10px;
+      }
+
+      .track span {
+        padding-right: 5rem;
       }
 
       /* vertical scroll */
@@ -306,19 +324,29 @@
         white-space: normal;
         display: block;
       }
-
+.name{
+  word-break: keep-all;
+}
 
       /* return: on the fading bar at the bottom */
       .return {
         left: 1rem;
-        bottom: calc(1.2rem + env(safe-area-inset-bottom));
+        bottom: 0;
         padding: 0.4rem 0;
         z-index: 700;
-
+        width: 100vw;
         background: var(--y-color);
-        box-shadow: 0 -0.6rem 0.8rem 0.4rem var(--y-color);
+        box-shadow: 0 -0.4rem 0.8rem 0.4rem var(--y-color);
         /* soft faded edge above the bar */
       }
+    }
+
+    .strip {
+      scrollbar-width: none;
+    }
+
+    .strip::-webkit-scrollbar {
+      display: none;
     }
   </style>
 </head>

@@ -48,7 +48,7 @@
       color: inherit;
     }
 
-    a:hover {
+     a:not(.titlebar a):hover {
       color: red;
     }
 
@@ -323,7 +323,8 @@
       html {
         overflow: auto;
         -webkit-text-size-adjust: 100%;
-      }
+  text-size-adjust: 100%;    
+  }
 
       body {
         display: flex;
@@ -403,7 +404,7 @@
       }
 
       p.tightline {
-        letter-spacing: 0.2rem;
+        letter-spacing: 0.15rem;
       }
 
     }
