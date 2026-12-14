@@ -15,6 +15,8 @@
     :root {
       --b-color: rgb(37, 44, 123);
       --y-color: rgb(249, 243, 180);
+     --dm-color: rgb(244, 208, 146);
+
     }
 
     html {
@@ -266,7 +268,7 @@
       box-sizing: border-box;
       padding: 0.5rem 0.7rem;
       background: #f9f3b4;
-      border: 2px dashed #ffe3b5;
+      border: 2px dashed var(--dm-color);
       color: var(--b-color);
       font: inherit;
       text-transform: uppercase;
@@ -275,7 +277,7 @@
     }
 
     input::placeholder {
-      color: rgb(244, 208, 146);
+      color: var(--dm-color);
       /* stops iOS from zooming in on the field */
       letter-spacing: 0.2rem;
       text-align: center;
@@ -423,7 +425,7 @@ text-align: center; font-size: 10px;
 
     }
   </style>
-  <link rel="stylesheet" href="charlotte/notice-banner/notice.css" />
+  <link rel="stylesheet" href="charlotte/notice.css" />
 
 </head>
 

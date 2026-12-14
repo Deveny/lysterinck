@@ -17,8 +17,8 @@
     height: 2rem;
     line-height: 2rem;
     text-align: center;
-    background: var(--b-color);
-    color: var(--y-color);
+    background: var(--dm-color);
+    color: var(--b-color);
     letter-spacing: 0.67rem;
     z-index: 2000;
 }
