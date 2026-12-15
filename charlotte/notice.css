@@ -6,7 +6,7 @@
 
 /* Opacity veranderen: 0 = banner onzichtbaar; 1 = banner zichtbaar */
 .notice {
-    opacity: 1;
+    opacity: 0;
 }
 
 
@@ -61,7 +61,7 @@
 }
 
 /* Bij een onzichtbare banner: 
-verplaats de het sterretje en de schuine lijn NA deze zin onder de volgende coderegels die beginnen met een punt  */
+verplaats de het sterretje en de schuine lijn NA deze zin onder de volgende coderegels die beginnen met een punt  
 
 .strip { padding-bottom: 5rem;}
 .return { bottom: 5rem }
@@ -69,6 +69,8 @@ verplaats de het sterretje en de schuine lijn NA deze zin onder de volgende code
 .archivepage { padding-top: 2rem;}
 .indexpage { padding-top: 6.5rem; }
 .titlebar { top: 2rem;}  }
+
+*/
 
 /* Bij een zichtbare banner: 
 verplaats de het sterretje en de schuine lijn VOOR deze zin op regel 60 na het woord 'punt'  */
