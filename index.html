@@ -132,6 +132,7 @@
       transition: box-shadow 0.4s ease, background-color 0.4s ease;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      line-height: 2.5;
     }
 
     .back {
@@ -267,8 +268,8 @@
       width: 16rem;
       box-sizing: border-box;
       padding: 0.5rem 0.7rem;
-      background: #f9f3b4;
-      border: 2px dashed var(--dm-color);
+      background: lightgray;
+      border: 2px solid transparent;
       color: var(--b-color);
       font: inherit;
       text-transform: uppercase;
@@ -277,7 +278,7 @@
     }
 
     input::placeholder {
-      color: var(--dm-color);
+      color: var(--y-color);
       /* stops iOS from zooming in on the field */
       letter-spacing: 0.2rem;
       text-align: center;
@@ -287,13 +288,16 @@
     .form-back button {
       padding: 0.5rem 1.4rem;
       background: transparent;
-      color: red;
+      color: var(--b-color);
       border: 0;
       font: inherit;
       letter-spacing: 0.4rem;
       cursor: pointer;
       text-transform: uppercase;
     }
+        .form-back button:hover {
+          color:red;
+        }
 
     .end {
       letter-spacing: 0;
@@ -410,9 +414,12 @@ text-align: center; font-size: 10px;
         font-size: 16px;
         /* stops iOS from zooming in on the field */
       }
-
+.form-back button, .form-back-button:hover {
+      color: var(--b-color);
+      text-decoration: underline;
+    }
       input::placeholder {
-        color: rgb(244, 208, 146);
+        color: var(--y-color);
         /* stops iOS from zooming in on the field */
         letter-spacing: 0.15rem;
         text-align: center;
@@ -422,6 +429,15 @@ text-align: center; font-size: 10px;
       p.tightline {
         letter-spacing: 0.15rem;
       }
+/* Fix for unclickable titlebar on Mobile*/
+      .titlebar {
+  z-index: 9999;
+  transform: translateZ(0);
+}
+
+.titlebar a {
+  display: block;
+}
 
     }
   </style>
@@ -479,11 +495,10 @@ text-align: center; font-size: 10px;
       </div>
       <div class="back form-back">
         <form id="nlform" action="https://app.keila.io/forms/nfrm_PVg6G79N" method="post" target="keila">
-          <label for="contact_email">OP DE HOOGTE BLYVEN VAN TENTOONSTELLINGEN EN DE JAARLYKSE STOCKVERKOOP?</label>
           <input autocomplete="email" id="contact_email" name="contact[email]" placeholder="E-MAILADRES"
             type="email" required>
           <input aria-hidden="true" autocomplete="off" name="h[url]" style="display: none">
-          <button>mail me</button>
+          <button>schrijf mij in</button>
         </form>
       </div>
     </div>

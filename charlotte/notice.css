@@ -17,7 +17,7 @@
     height: 2rem;
     line-height: 2rem;
     text-align: center;
-    background: var(--dm-color);
+    background: lightgray;
     color: var(--b-color);
     letter-spacing: 0.67rem;
     z-index: 2000;
@@ -48,9 +48,6 @@
         display: none;
     }
 
-    .notice.top {
-        display: block;
-    }
 
     .notice {
         letter-spacing: 0.4rem;
@@ -66,6 +63,7 @@ verplaats de het sterretje en de schuine lijn NA deze zin onder de volgende code
 .strip { padding-bottom: 5rem;}
 .return { bottom: 5rem }
 @media (max-width: 700px),(pointer: coarse) {
+.notice.top {display: block;}
 .archivepage { padding-top: 2rem;}
 .indexpage { padding-top: 6.5rem; }
 .titlebar { top: 2rem;}  }
