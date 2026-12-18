@@ -1,12 +1,15 @@
-/* Verlof-tekst in te vullen tussen aanhalingstekens hieronder. Type enkel een spatie bij onzichtbare banner. */
+/* STAP 1: Verlof-tekst in te vullen tussen aanhalingstekens hieronder. Typ enkel een spatie bij onzichtbare banner. */
 :root {
-    --notice-text: "verlof voor altijd";
+    --verlof-text: "LYSTERINCK IS GESLOTEN VAN 25 DECEMBER TEM. 5 JANUARI";
+    --exponu-text: "CELINE POPPE"
 }
 
 
-/* Opacity veranderen: 0 = banner onzichtbaar; 1 = banner zichtbaar */
+/* STAP 2: Opacity veranderen: banner onzichtbaar = 0 ; banner zichtbaar = 1 */
+/* STAP 3: Code onderaan aanpassen: banner onzichtbaar = code niet in gebruik ; banner zichtbaar = code activeren */
+
 .notice {
-    opacity: 0;
+    opacity: 1;
 }
 
 
@@ -21,6 +24,7 @@
     color: var(--b-color);
     letter-spacing: 0.67rem;
     z-index: 2000;
+    text-transform: uppercase;
 }
 
 .notice.top {
@@ -35,10 +39,11 @@
 
 
 .notice::after {
-    content: var(--notice-text);
+    content: var(--verlof-text);
 }
-
-
+.nu-te-zien::after {
+    content: var(--exponu-text);
+}
 
 
 @media (max-width: 700px),
@@ -51,24 +56,28 @@
 
     .notice {
         letter-spacing: 0.4rem;
+        line-height: 1;
+        padding: 5px 0;
+        height: auto;
         z-index: 2000;
         top: 0;
         font-size: 11px;
     }
 }
 
-/* Bij een onzichtbare banner: 
-verplaats de het sterretje en de schuine lijn NA deze zin onder de volgende coderegels die beginnen met een punt  
+/* Bij een onzichtbare verlof-banner: 
+verplaats de het sterretje en de schuine lijn NA deze zin onder al de volgende coderegels die beginnen met een punt  */
 
 .strip { padding-bottom: 5rem;}
-.return { bottom: 5rem }
+.return { bottom: 5rem; }
 @media (max-width: 700px),(pointer: coarse) {
 .notice.top {display: block;}
+.return { bottom: 0rem; }
 .archivepage { padding-top: 2rem;}
 .indexpage { padding-top: 6.5rem; }
 .titlebar { top: 2rem;}  }
 
-*/
 
-/* Bij een zichtbare banner: 
+
+/* Bij een zichtbare verlof-banner: 
 verplaats de het sterretje en de schuine lijn VOOR deze zin op regel 60 na het woord 'punt'  */

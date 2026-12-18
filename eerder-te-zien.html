@@ -172,7 +172,7 @@
       opacity: 0;
       pointer-events: none;
       /* hidden names can't be clicked */
-      transition: opacity 0.8s ease;
+      transition: opacity 0.5s ease;
     }
 
     .show.active .names {
@@ -560,7 +560,7 @@
             const r = s.getBoundingClientRect();
             const w = mq.matches
               ? Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)
-              : Math.min(r.right, innerWidth) - Math.max(r.left, 0);
+              : Math.min(r.right, innerWidth) - Math.max(r.left, 300);
             if (w > bestW) { bestW = w; best = s; }
           });
           shows.forEach(s => s.classList.toggle('active', s === best));
