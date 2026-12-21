@@ -16,6 +16,18 @@
     let px = -1, py = -1, dwellCard = null, dwellStart = 0;
     let locked = false, lockX = 0, lockY = 0, glowCard = null;
     let openCard = null;        // the newsletter card while it is open
+    let spin = 0;   // extra rotation speed from the wheel, in radians per second
+
+// last-min scrollronde scrolling up and down turns the ring (desktop only)
+addEventListener('wheel', e => {
+  if (mq.matches || openCard || turn) return;
+  e.preventDefault();
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  spin = Math.max(-4, Math.min(4, spin + d * 0.01));
+  // cards passing under a still cursor must not start a hover turn
+  locked = true; lockX = px; lockY = py;
+  dwellCard = null;
+}, { passive: false });
 
     addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; });
     document.addEventListener('pointerleave', () => { px = -1; py = -1; });
@@ -43,6 +55,13 @@
     function frame(now) {
       const dt = Math.min((now - last) / 1000, 0.1); last = now;
       const under = cardAt(px, py);
+
+//this is is added for my last-minute scrollronde 
+if (!turn && !openCard && Math.abs(spin) > 0.001) {
+  rot += spin * dt;
+  spin *= Math.exp(-3 * dt);   // the push fades out, raise 3 for a shorter glide
+}
+
 
       if (turn) {
         // linear turn, no easing
