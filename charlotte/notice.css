@@ -17,14 +17,20 @@
     position: fixed;
     left: 0;
     right: 0;
+    padding: 0 1rem;
     height: 2rem;
     line-height: 2rem;
     text-align: center;
     background: lightgray;
     color: var(--b-color);
     letter-spacing: 0.67rem;
-    z-index: 2000;
+    z-index: 10000;
+    transform: translateZ(0);
     text-transform: uppercase;
+    box-shadow: 0px -12px 16px lightgray,  0px 12px 16px lightgray;
+  letter-spacing: clamp(-0.1rem, 0.9vw, 0.67rem);
+  white-space: nowrap;
+
 }
 
 .notice.top {
@@ -55,13 +61,14 @@
 
 
     .notice {
-        letter-spacing: 0.4rem;
-        line-height: 1;
-        padding: 5px 0;
+    letter-spacing: clamp(0.05rem, 1vw, 0.3rem);
+        line-height: 2;
+        padding-top: 10px;
         height: auto;
         z-index: 2000;
         top: 0;
         font-size: 11px;
+        white-space: normal;
     }
 }
 
@@ -73,9 +80,9 @@ verplaats de het sterretje en de schuine lijn NA deze zin onder al de volgende c
 @media (max-width: 700px),(pointer: coarse) {
 .notice.top {display: block;}
 .return { bottom: 0rem; }
-.archivepage { padding-top: 2rem;}
-.indexpage { padding-top: 6.5rem; }
-.titlebar { top: 2rem;}  }
+.archivepage { padding-top: 3.5rem;}
+.indexpage { padding-top: 8rem; }
+.titlebar { top: 3.5rem;}  }
 
 
 
